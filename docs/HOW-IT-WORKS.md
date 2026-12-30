@@ -42,7 +42,7 @@ A sleeping machine can't be reached from your phone. Wake it at the machine firs
 You don't need a Steam Machine for the TV screen:
 
 ```bash
-python3 docs/fake.py on    # or off, bye, sched, time, empty. Then open http://127.0.0.1:47990
+python3 docs/fake.py on    # or off, bye, sched, time, empty, many, failed. Then open http://127.0.0.1:47990
 python3 test/test_shortcut.py
 python3 test/test_panel.py # Linux only, like test_gamepad.py
 docs/pictures.sh           # rebuilds the artwork and README pictures (Mac with Chrome)
