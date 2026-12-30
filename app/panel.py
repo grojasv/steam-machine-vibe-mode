@@ -72,14 +72,22 @@ def close_screen():
     run('pkill', '-KILL', '-f', f'user-data-dir=.*/{NAME}-screen')
 
 def read_projects():
-    """{title: folder} of the projects in T3 Code. T3 has no command that lists them, so this reads its database."""
+    """{title: folder} of the projects in T3 Code, the one you wrote to last first: the screen may not have room for all.
+    T3 has no command that lists them, so this reads its database."""
+    alive = 'p.deleted_at is null and p.archived_at is null'
+    recent = f"""select p.title, p.workspace_root from projection_projects p left join projection_threads t on t.project_id = p.project_id
+                 where {alive} group by p.project_id order by max(p.created_at, coalesce(max(t.latest_user_message_at), '')) desc"""
     try:
         db = sqlite3.connect(f'file:{UBUNTU_HOME}/.t3/userdata/statev2.sqlite?mode=ro', uri=True, timeout=5)
-        try: rows = db.execute('select title, workspace_root from projection_projects where deleted_at is null and archived_at is null').fetchall()
+        try:
+            try: rows = db.execute(recent).fetchall()
+            except sqlite3.Error: rows = db.execute(f'select title, workspace_root from projection_projects p where {alive} order by title').fetchall()
         finally: db.close()
-        return dict(sorted(rows))
+        out = {}
+        for title, folder in rows: out.setdefault(title, folder)
+        return out
     except sqlite3.Error:      # not there yet, or T3 changed it: show the git folders in ~/projects instead
-        return {os.path.basename(d): d for d in sorted(os.path.dirname(p) for p in glob.glob(f'{UBUNTU_HOME}/projects/*/.git'))}
+        return {os.path.basename(d): d for d in sorted((os.path.dirname(p) for p in glob.glob(f'{UBUNTU_HOME}/projects/*/.git')), key=os.path.getmtime, reverse=True)}
 
 def poll_agents():
     if not projects: return agents.update(at=time.time(), projects={})
