@@ -68,12 +68,8 @@ def turn_off():
         agents.update(at=0, projects={})
 
 def close_screen():
-    pat = f'user-data-dir=.*/{NAME}-screen'
-    run('pkill', '-TERM', '-f', pat)
-    for _ in range(6):
-        time.sleep(.5)
-        if run('pgrep', '-f', pat).returncode: return
-    run('pkill', '-KILL', '-f', pat)
+    # Chrome ignores a polite SIGTERM here, and this window has nothing to save. Asking first only made leaving 3 seconds slower.
+    run('pkill', '-KILL', '-f', f'user-data-dir=.*/{NAME}-screen')
 
 def read_projects():
     """{title: folder} of the projects in T3 Code. T3 has no command that lists them, so this reads its database."""

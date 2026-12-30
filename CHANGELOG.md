@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+- Ⓑ goes back to Steam about 3 seconds faster, and says goodbye straight away.
+- Moving dots while it turns on, turns off or closes.
+- Ⓑ also works while it is turning on or off.
+
 ## 0.1.2
 - Fixed: controller buttons did nothing if the controller was already on when the app opened.
 - Buttons only count while Vibe Mode is the app on the TV.
