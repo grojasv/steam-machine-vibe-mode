@@ -59,10 +59,11 @@ Then open [T3 Code](https://app.t3.codes) on your phone or computer, with the sa
   | Tried on the real machine | Not tried yet |
   |---|---|
   | Installing, updating and removing, next to an existing setup | Installing on a brand new machine, from start to finish |
-  | Turning on and off from the TV, with a real controller | Other controllers |
-  | Staying on for 75 minutes, and from Desktop to Gaming Mode | After a restart |
-  | The timer waiting for an agent to finish | Really going to sleep and waking up |
   | Adding itself to Steam, and opening from the library | The installer's sign-in steps, from start to finish |
+  | Turning on and off from the sofa, with a real controller | Other controllers |
+  | Playing a game while it is on, in Gaming Mode and in Desktop Mode | A heavy game with many agents working at once |
+  | Going to sleep on time, waking up with the controller, and a restart | |
+  | Staying on for 75 minutes, and waiting for an agent to finish | |
   | Using it from a phone | |
 
 - **Steam Deck:** it also runs SteamOS, so it may work. Nobody has tried.
