@@ -20,7 +20,7 @@ h1{font-size:calc(4.3*var(--u));line-height:1.08;margin:0 0 calc(1.2*var(--u))}
 button{position:relative;overflow:hidden;font:inherit;font-weight:600;color:#fff;border:0;border-radius:calc(1*var(--u));padding:calc(1.1*var(--u)) calc(2.2*var(--u));background:#ffffff2e;text-align:left;outline:0}
 button.go{background:#ffd873;color:#2b1d00}button.f{outline:calc(.45*var(--u)) solid #fff;outline-offset:calc(.4*var(--u))}
 button:before{content:"";position:absolute;inset:0;background:#ff8f6b;transform:scaleX(var(--h,0));transform-origin:left}button span{position:relative}
-.hint{position:absolute;right:calc(3.5*var(--u));bottom:calc(2.2*var(--u));font-size:calc(1.75*var(--u))}
+.hint{display:flex;gap:calc(3*var(--u));white-space:nowrap;position:absolute;right:calc(3.5*var(--u));bottom:calc(2.2*var(--u));font-size:calc(1.75*var(--u))}
 .nox{position:absolute;left:calc(47*var(--u));bottom:calc(47.700*var(--u));height:calc(8*var(--u));transition:left 1s ease-in-out,bottom 1s cubic-bezier(.3,1.5,.6,1),height 1s ease-in-out}.nox.big{left:calc(78*var(--u));bottom:calc(6.5*var(--u));height:calc(18*var(--u))}.nox .open{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}.nox .shut{animation:b 1.8s ease-in-out infinite alternate}.nox .shut,.nox.off .open{display:none}.nox.off .shut{display:inline}
 .warn{color:#ffc9a8}
 .dots{display:flex;gap:calc(.9*var(--u));margin-top:calc(2.4*var(--u))}.dots i{width:calc(1.3*var(--u));height:calc(1.3*var(--u));border-radius:50%;background:#ffd873;animation:dot .5s ease-in-out infinite alternate}.dots i:nth-child(2){animation-delay:.17s}.dots i:nth-child(3){animation-delay:.34s}@keyframes dot{from{opacity:.25}to{opacity:1}}
@@ -59,7 +59,7 @@ let cur;function draw(){if(!st)return;cur=screen();items=cur.i;focus=Math.min(fo
  if($('bld').dataset.k!=B){$('bld').innerHTML=B;$('bld').dataset.k=B}
  const S=`<h1>${cur.h}</h1>${cur.b}<div class="btn">${items.map((x,i)=>`<button class="${x.c||''} ${i==focus?'f':''}" data-i="${i}"><span>${x.t}</span></button>`).join('')}</div>`;
  if(last!=S&&!down){$('side').innerHTML=S;last=S}
- {const up=st.phase=='on'||st.phase=='sched',c=$('nox').classList;c.toggle('off',st.phase=='off'&&view!='starting'&&view!='time');c.toggle('big',view=='stopping'||!up&&view!='time')}$('hint').textContent=(cur.a?`Ⓐ ${cur.a}   `:'')+(leaving?'':cur.back?'Ⓑ Back':'Ⓑ Back to Steam')}
+ {const up=st.phase=='on'||st.phase=='sched',c=$('nox').classList;c.toggle('off',st.phase=='off'&&view!='starting'&&view!='time');c.toggle('big',view=='stopping'||!up&&view!='time')}$('hint').innerHTML=(cur.a?`<span>Ⓐ ${cur.a}</span>`:'')+(leaving?'':`<span>Ⓑ ${cur.back?'Back':'Back to Steam'}</span>`)}
 const go=v=>{view=v;focus=0;draw()};
 async function api(p){const r=await fetch(p,{method:'POST',headers:{'X-Vibe':'1'}});if(!r.ok)throw r.status;return r.json()}
 async function on(c){busy=true;bye=null;go('starting');try{st=await api('/api/on/'+c)}catch(e){st.phase='failed'}busy=false;go(null)}

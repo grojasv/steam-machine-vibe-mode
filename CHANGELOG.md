@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4
+- More space between the Ⓐ and Ⓑ hints at the bottom of the screen.
+
 ## 0.1.3
 - Ⓑ goes back to Steam about 3 seconds faster, and says goodbye straight away.
 - Moving dots while it turns on, turns off or closes.
