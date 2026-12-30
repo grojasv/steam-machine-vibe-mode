@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+- A new TV screen. People live in the windows: asleep, at work, or with a hand up when they need you.
+- Nox goes to the project that needs you, does the rounds and tells you what is going on. A moon, a city and a front door around them.
+- The controller button is drawn inside the choice you are about to make. Holding Ⓐ dims the whole building.
+- More than 12 projects fit. If there are too many, you see the ones at work and the most recent ones, and how many more there are.
+- T3 Code's "No project" only gets a window while an agent is there.
+
 ## 0.1.4
 - More space between the Ⓐ and Ⓑ hints at the bottom of the screen.
 

@@ -11,7 +11,7 @@
   &nbsp;·&nbsp; experimental
 </p>
 
-<p align="center"><img src="docs/screen-on.png" width="820" alt="The TV screen: a building at night with a window per project. Three yellow windows have someone working, an orange one has a raised hand. On the right, how long it stays on, the machine's health and a QR code"></p>
+<p align="center"><img src="docs/screen-on.png" width="820" alt="The TV screen: a building at night with a window per project. Some people sleep in bed, three work at a laptop, and in the big orange window someone raises a hand with Nox next to them. On the right: radio needs you, a QR code to answer on your phone, and the button to turn it off"></p>
 
 A Steam Machine is a small, quiet computer that is already plugged in next to your TV, and most of the day nobody is playing on it.
 Vibe Mode is an app in your Steam library that turns it into a home for your coding agents, and back into a console when you want to play.
@@ -21,14 +21,14 @@ You work from your phone or computer. The TV only shows who is awake, and **Nox,
 ## What it does
 
 - **One button, on the sofa.** Turn it on with the controller. Hold Ⓐ for a second to turn it off: everything stops at once, and the machine is all yours for the game.
-- **Every project is a window.** Yellow: an agent is working. Orange: it needs an answer from you. Dark: all quiet.
+- **Every project is a window.** Someone at a laptop: an agent is working. A raised hand: it needs an answer from you, and Nox goes there. Asleep in bed: all quiet.
 - **Work from anywhere.** Open T3 Code on your phone or computer and talk to your agents. They keep going when you close the app on the TV.
 - **Good night on time.** Stay on until you say so, for 2 hours, until 23:00 or until 08:00. At that time it gives working agents up to 30 minutes to finish, then puts the machine to sleep. Never in the middle of a game.
 - **Tells you what isn't on GitHub yet,** plus memory, temperature and free space.
 - **Leaves SteamOS alone.** The agents and their tools are installed in Ubuntu, inside a container. No password, no read-only mode to unlock, and one command removes it.
 
 <p align="center">
-  <img src="docs/screen-off.png" width="405" alt="Everything is off: dark windows, and Nox asleep next to the Turn on button">
+  <img src="docs/screen-off.png" width="405" alt="Everything is off: everyone is asleep in bed, and so is Nox, below the Turn on button">
   <img src="docs/screen-sched.png" width="405" alt="Closing soon: waiting for the agents to finish before going to sleep">
 </p>
 
