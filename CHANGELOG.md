@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1
+- Nox is a real part of the app: asleep next to the button when it is off, up on the roof when it is on.
+
 ## 0.1.0 (first version)
 - On/off app for Gaming Mode: a building with a window per project, looked after by Nox.
 - Timer that waits for working agents, then puts the machine to sleep.

@@ -28,7 +28,7 @@ You work from your phone or computer. The TV only shows who is awake, and **Nox,
 - **Leaves SteamOS alone.** The agents and their tools are installed in Ubuntu, inside a container. No password, no read-only mode to unlock, and one command removes it.
 
 <p align="center">
-  <img src="docs/screen-time.png" width="405" alt="Choosing how long to stay on, with the controller">
+  <img src="docs/screen-off.png" width="405" alt="Everything is off: dark windows, and Nox asleep next to the Turn on button">
   <img src="docs/screen-sched.png" width="405" alt="Closing soon: waiting for the agents to finish before going to sleep">
 </p>
 
