@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Vibe Mode</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0e22;overflow:hidden;cursor:none}
+body.mouse{cursor:auto}
+body{display:grid;place-items:center;font-family:"Motiva Sans","Noto Sans",system-ui,sans-serif}
+.s{--u:min(1vw,1.7778vh);position:relative;width:calc(100*var(--u));height:calc(56.25*var(--u));overflow:hidden;font-size:calc(2*var(--u));line-height:1.35;color:#fff;background:linear-gradient(#10163a,#33295a 68%,#74496a)}
+.s p{margin:0}.sky{position:absolute;inset:0;width:100%;height:100%}
+.bld{position:absolute;left:calc(4*var(--u));bottom:0;width:calc(54*var(--u));height:calc(47*var(--u));background:#0b0e22;padding:calc(3.2*var(--u)) calc(2.6*var(--u)) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc(12.6*var(--u));gap:calc(1.4*var(--u)) calc(1.6*var(--u))}
+.bld:before{content:"";position:absolute;left:calc(-1*var(--u));right:calc(-1*var(--u));top:calc(-1*var(--u));height:calc(1.6*var(--u));background:#1a1f42}
+.win{text-align:center;font-size:calc(1.65*var(--u));color:#c9cce2;white-space:nowrap;overflow:visible}
+.win b{display:block;font-weight:400;white-space:normal;line-height:1.15;overflow-wrap:anywhere;max-height:2.3em;overflow:hidden}
+.win i{display:block;height:calc(8*var(--u));border-radius:calc(.4*var(--u));background:#1b2042;margin-bottom:calc(.5*var(--u));transition:background .6s;overflow:hidden}
+.win svg{width:100%;height:100%;display:block}
+.lit i{background:#ffd873;box-shadow:0 0 calc(3*var(--u)) #ffd87355}.ask i{background:#ff8f6b;box-shadow:0 0 calc(3*var(--u)) #ff8f6b77}
+.lit .hd{animation:b 1.6s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(1.2px)}}
+.side{position:absolute;left:calc(62.5*var(--u));right:calc(3.5*var(--u));top:calc(5*var(--u))}
+h1{font-size:calc(4.3*var(--u));line-height:1.08;margin:0 0 calc(1.2*var(--u))}
+.side p+p,.gap{margin-top:calc(1.6*var(--u))!important}
+.row{display:flex;align-items:center;gap:calc(1.4*var(--u))}.qr{background:#fff;border-radius:calc(.7*var(--u));width:calc(10*var(--u));height:calc(10*var(--u));flex:none}
+.btn{display:flex;flex-direction:column;align-items:flex-start;gap:calc(1.3*var(--u));margin-top:calc(2.4*var(--u))}
+button{position:relative;overflow:hidden;font:inherit;font-weight:600;color:#fff;border:0;border-radius:calc(1*var(--u));padding:calc(1.1*var(--u)) calc(2.2*var(--u));background:#ffffff2e;text-align:left;outline:0}
+button.go{background:#ffd873;color:#2b1d00}button.f{outline:calc(.45*var(--u)) solid #fff;outline-offset:calc(.4*var(--u))}
+button:before{content:"";position:absolute;inset:0;background:#ff8f6b;transform:scaleX(var(--h,0));transform-origin:left}button span{position:relative}
+.hint{position:absolute;right:calc(3.5*var(--u));bottom:calc(2.2*var(--u));font-size:calc(1.75*var(--u))}
+.nox{position:absolute;left:calc(47*var(--u));bottom:calc(47.700*var(--u));height:calc(8*var(--u))}.nox .shut,.nox.off .open{display:none}.nox.off .shut{display:inline}
+.warn{color:#ffc9a8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="s"><svg class="sky" viewBox="0 0 1000 562" fill="#fff"><g opacity=".6" id="stars"></g></svg><div class="bld" id="bld"></div><svg class="nox off" id="nox" viewBox="0 0 220 220" aria-hidden="true"><g stroke="#181723" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M84 188V210M136 188V210" fill="none" stroke-width="11"/><path d="M84 188V210M136 188V210" fill="none" stroke="#74496a" stroke-width="5.5"/><path d="M64 217Q64 204 80 204H92V217ZM156 217Q156 204 140 204H128V217Z" fill="#74496a"/><path d="M48 138Q28 140 27 156" fill="none" stroke-width="11"/><path d="M48 138Q28 140 27 156" fill="none" stroke="#74496a" stroke-width="5.5"/><path d="M172 134Q194 124 193 98" fill="none" stroke-width="11"/><path d="M172 134Q194 124 193 98" fill="none" stroke="#74496a" stroke-width="5.5"/><rect x="46" y="76" width="128" height="116" rx="19" fill="#454b8f"/><path d="M157 78Q172 81 172 97V173Q172 189 157 191Q163 184 163 172V96Q163 84 157 78Z" fill="#33386f" stroke="none"/><rect x="60" y="93" width="94" height="58" rx="13" fill="#10163a"/><path d="M92 177H122" stroke="#ffd873" stroke-width="5"/></g><g class="open" fill="#ffd873"><rect x="77" y="107" width="13" height="22" rx="6.500"/><rect x="124" y="107" width="13" height="22" rx="6.500"/></g><path class="shut" d="M75 120Q83 127 91 120M122 120Q130 127 138 120" fill="none" stroke="#ffd873" stroke-width="4" stroke-linecap="round"/><path d="M98 132Q107 141 116 132" fill="none" stroke="#ffd873" stroke-width="4" stroke-linecap="round"/><g fill="#ff8f6b" opacity=".75"><ellipse cx="73" cy="137" rx="6" ry="3.500"/><ellipse cx="141" cy="137" rx="6" ry="3.500"/></g><g stroke="#181723" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M56 62Q48 26 74 24Q110 12 146 24Q172 26 164 62Z" fill="#d8503f"/><path d="M55 56Q110 44 165 56L166 74Q110 62 54 74Z" fill="#ffd873"/><path d="M54 74Q110 60 166 74Q160 88 110 86Q60 88 54 74Z" fill="#2a1f3d"/><path d="M118 34A13 13 0 1 0 118 52A10.500 10.500 0 0 1 118 34Z" fill="#fffdf3" stroke-width="2.500"/><circle cx="27" cy="160" r="9" fill="#fffdf3"/><g fill="#ffd873" stroke-width="2.500"><g transform="translate(184 113) rotate(24)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g><g transform="translate(204 113) rotate(-24)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g><g transform="translate(194 117)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g></g><circle cx="194" cy="105" r="13" fill="none" stroke-width="7.500"/><circle cx="194" cy="105" r="13" fill="none" stroke="#ffd873" stroke-width="3"/><circle cx="194" cy="91" r="9" fill="#fffdf3"/><path d="M18 172Q27 162 36 172" fill="none"/><path d="M14 174H40L43 204H11Z" fill="#ffd873"/><path d="M11 204H43V211H11ZM16 168H38V175H16Z" fill="#2a1f3d"/><path d="M27 184Q34 192 27 199Q20 192 27 184Z" fill="#ff8f6b" stroke-width="2"/></g></svg><div class="side" id="side" aria-live="polite"></div><div class="hint" id="hint"></div></div>
+<template id="qr"><svg viewBox="0 0 27 27" class="qr"><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h3m3 0h7m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h1m3 0h1m3 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h3m1 0h2m1 0h1m-15 1h1m1 0h4m1 0h1m1 0h2m2 0h5m1 0h2m1 0h1m-24 1h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m-24 1h1m1 0h1m1 0h3m1 0h2m1 0h5m1 0h5m2 0h1m-25 1h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h2m1 0h2m2 0h4m-25 1h2m4 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m4 0h1m-25 1h1m2 0h1m1 0h1m2 0h1m1 0h6m1 0h1m2 0h1m2 0h1m-24 1h4m2 0h2m1 0h5m1 0h1m2 0h1m1 0h5m-25 1h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m-25 1h1m2 0h1m1 0h3m2 0h1m1 0h1m2 0h6m1 0h2m-16 1h3m3 0h3m3 0h1m1 0h2m-24 1h7m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h5m1 0h1m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h7m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h5m-25 1h1m5 0h1m1 0h2m2 0h2m1 0h1m3 0h2m1 0h3m-25 1h7m2 0h2m2 0h2m1 0h2m3 0h1m2 0h1"/></svg>
+</template><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const HOLD=1000;let st=null,view=null,focus=0,busy=false,last='',bye=null,down=0,items=[];
+const desk=`<svg viewBox="0 0 48 36" preserveAspectRatio="xMidYMax slice" fill="#4a3200"><g class="hd"><circle cx="18" cy="16" r="4.6"/><path d="M10 31c0-7 3-9.500 8-9.500s8 2.500 8 9.500z"/></g><rect x="4" y="30" width="40" height="2.500"/><path d="M29 30l2.500-9h10l-2.500 9z"/></svg>`;
+const hand=`<svg viewBox="0 0 48 36" preserveAspectRatio="xMidYMax slice" fill="#5a1a06"><circle cx="21" cy="15" r="4.600"/><path d="M13 36V27c0-4 3-6.500 8-6.500s8 2.500 8 6.500v9z"/><path d="M27 24l7-12" stroke="#5a1a06" stroke-width="3.400" stroke-linecap="round"/></svg>`;
+let h='';for(let i=0,x=11;i<26;i++){x=(x*7919+17)%1000;h+=`<circle cx="${x*.6}" cy="${(x*37+i*53)%80}" r="${1+i%3*.5}"/>`}$('stars').innerHTML=h;
+const hm=t=>new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const day=t=>new Date(t*1000).toDateString()==new Date().toDateString()?'':' tomorrow';
+const n=(c,a,b)=>`${c} ${c==1?a:b}`;
+const list=a=>a.length<4?a.map(esc).join(', ').replace(/, ([^,]*)$/,' and $1'):a.slice(0,2).map(esc).join(', ')+` and ${a.length-2} more`;
+function screen(){
+ const A=Object.values(st.agents),w=A.filter(x=>x!='waiting').length,q=A.filter(x=>x!='working').length,u=st.unsaved.length,H=st.health;
+ const sleep=st.steamSleeps?`<p class="warn">Steam will still put the machine to sleep. Set its sleep timer to Never in Steam's Power settings.</p>`:'';
+ const none=st.projects.length?'':'<p>No projects yet. Add one in T3 Code and it gets a window here.</p>';const mach=`Memory ${H.used} of ${H.total} GB<br>${H.temp==null?'':H.temp+' °C, '}${H.free} GB free`;
+ const times=[{t:'Until I turn it off',do:()=>on('manual')},{t:'For 2 hours',do:()=>on('2h')},{t:'Until 23:00'+(new Date().getHours()>=23?' tomorrow':''),do:()=>on('23')},{t:'Until 08:00'+(new Date().getHours()>=8?' tomorrow':''),do:()=>on('8')}];
+ if(view=='time')return{h:'Lights on until when?',b:'',i:times,a:'Choose',back:()=>go(null)};
+ if(view=='stopping')return{h:'Lights out…',b:'<p>Stopping everything.</p>',i:[]};
+ if(st.phase=='starting'||view=='starting')return{h:'Waking everyone up…',b:'<p>This takes a few seconds.</p>',i:[]};
+ if(st.phase=='failed')return{h:"It didn't start",b:'<p>T3 Code stopped unexpectedly. Your projects are safe.</p>',i:[{t:'Try again',c:'go',do:()=>go('time')}],a:'Try again'};
+ if(st.phase=='sched')return{h:'Closing soon',b:`<p>${w?n(w,'project is','projects are')+' still being worked on.':'Checking for working agents.'}</p><p>Lights go out when the work finishes, or at ${hm(st.grace)} at the latest. Then the machine goes to sleep, unless a game is open.</p>`,i:[{t:'Stay on longer',do:()=>go('time')},{t:'Hold to turn off now',hold:1,do:off}],a:'Choose'};
+ if(st.phase=='on')return{h:'Lights are on',b:`<p>${st.until?'On until '+hm(st.until)+day(st.until)+', then sleep':'Awake until you turn it off'}</p>${sleep}<p>${w?n(w,'project','projects')+' in progress':'No agents working'}${q?`<br>${q} waiting for you`:''}${u?`<br>${n(u,'project','projects')} not on GitHub`:''}</p>${none}<p>${mach}</p><div class="row gap">${$('qr').innerHTML}<p>Open T3 Code<br>on your phone</p></div>`,i:[{t:'Hold to turn off',hold:1,do:off}],a:'Hold to turn off'};
+ const un=u?`<p>${n(u,"project isn't","projects aren't")} on GitHub yet: ${list(st.unsaved)}. Saved on this machine.</p>`:'';
+ if(bye)return{h:'Good night',b:`<p>Everything has stopped. You can put the machine to sleep now.</p>${un}`,i:[{t:'Turn on',do:()=>go('time')}],a:'Turn on'};
+ return{h:'Everyone is asleep',b:`<p>Turn it on to use T3 Code from your Mac or phone.</p>${un}`,i:[{t:'Turn on',c:'go',do:()=>go('time')}],a:'Turn on'}}
+let cur;function draw(){if(!st)return;cur=screen();items=cur.i;focus=Math.min(focus,Math.max(0,items.length-1));
+ const names=[...st.projects].sort((a,b)=>(b in st.agents)-(a in st.agents)).slice(0,12).sort();
+ const B=names.map(r=>{const a=st.agents[r],c=a=='waiting'||a=='both'?'ask':a?'lit':'';return`<div class="win ${c}"><i>${c=='ask'?hand:c?desk:''}</i><b>${esc(r)}</b></div>`}).join('')+'<div class="win"><i></i><b>&nbsp;</b></div>'.repeat(12-names.length);
+ if($('bld').dataset.k!=B){$('bld').innerHTML=B;$('bld').dataset.k=B}
+ const S=`<h1>${cur.h}</h1>${cur.b}<div class="btn">${items.map((x,i)=>`<button class="${x.c||''} ${i==focus?'f':''}" data-i="${i}"><span>${x.t}</span></button>`).join('')}</div>`;
+ if(last!=S&&!down){$('side').innerHTML=S;last=S}
+ $('nox').classList.toggle('off',st.phase=='off'||st.phase=='failed');$('hint').textContent=(cur.a?`Ⓐ ${cur.a}   `:'')+(cur.back?'Ⓑ Back':'Ⓑ Back to Steam')}
+const go=v=>{view=v;focus=0;draw()};
+async function api(p){const r=await fetch(p,{method:'POST',headers:{'X-Vibe':'1'}});if(!r.ok)throw r.status;return r.json()}
+async function on(c){busy=true;bye=null;go('starting');try{st=await api('/api/on/'+c)}catch(e){st.phase='failed'}busy=false;go(null)}
+async function off(){busy=true;go('stopping');try{st=await api('/api/off');bye=true}catch(e){}busy=false;go(null)}
+async function tick(){if(!busy)try{const x=await(await fetch('/api/state')).json();if(!busy){st=x;if(st.phase!='off')bye=null;draw()}}catch(e){$('side').innerHTML='<h1>One moment…</h1><p>Reconnecting to the controller.</p>';last=''}setTimeout(tick,2000)}
+// input: controller, keyboard and mouse all end up here
+function move(d){if(items.length&&!down){focus=(focus+d+items.length)%items.length;draw()}}
+function press(){if(down||busy||!items[focus])return;const it=items[focus];if(!it.hold)return it.do();down=performance.now();const f=()=>{if(!down)return;const p=Math.min(1,(performance.now()-down)/HOLD),b=document.querySelector('button.f');b&&b.style.setProperty('--h',p);if(p>=1){down=0;last='';it.do()}else requestAnimationFrame(f)};f()}
+function release(){if(down){down=0;last='';draw()}}
+function back(){if(busy)return;if(cur&&cur.back)cur.back();else api('/api/quit').catch(()=>{})}
+addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key;if(k=='ArrowDown'||k=='ArrowRight')move(1);else if(k=='ArrowUp'||k=='ArrowLeft')move(-1);else if(k=='Enter'||k==' ')press();else if(k=='Escape'||k=='Backspace')back();else return;e.preventDefault()});
+addEventListener('keyup',e=>{if(e.key=='Enter'||e.key==' ')release()});
+addEventListener('mousemove',()=>document.body.classList.add('mouse'));
+addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){focus=+b.dataset.i;draw();press()}});addEventListener('pointerup',release);
+let was={};function pad(){const p={};for(const g of navigator.getGamepads())if(g){const B=i=>g.buttons[i]&&g.buttons[i].pressed;p.a|=B(0);p.b|=B(1);p.u|=B(12)||g.axes[1]<-.6;p.d|=B(13)||g.axes[1]>.6}
+ if(p.d&&!was.d)move(1);if(p.u&&!was.u)move(-1);if(p.a&&!was.a)press();if(!p.a&&was.a)release();if(p.b&&!was.b)back();was=p;requestAnimationFrame(pad)}
+pad();tick();
+</script></body></html>
