@@ -9,7 +9,7 @@ TV: Steam shortcut ──▶ Chrome, full screen ──▶ controller     (Steam
 | What | Where |
 |---|---|
 | The app | `~/vibe-mode/app` |
-| Ubuntu's home: projects, chats, sign-ins | `~/vibe-mode/home` |
+| Ubuntu's home: projects, chats, sign-ins | `~/vibe-mode/home`, or the folder you give the installer in `VIBE_HOME` |
 | Agents and T3 Code | `vibe-mode.service` (systemd, your user). Only the app starts it |
 | Controller: TV screen, timer, sleep | `vibe-mode-panel.service`, always on, very small. `app/panel.py`, no dependencies |
 | Steam shortcut and artwork | `app/steam_shortcut.py`. It saves a copy of Steam's `shortcuts.vdf` before changing it |

@@ -8,6 +8,9 @@ REPO=grojasv/steam-machine-vibe-mode
 NAME=${VIBE_NAME:-vibe-mode}               # also the name of the container and the services
 PORT=${VIBE_PORT:-47800} T3_PORT=${VIBE_T3_PORT:-3773}
 ROOT="$HOME/$NAME"
+CONFIG="$ROOT/config.json"
+# Ubuntu's home. VIBE_HOME=/some/folder uses one you already have, and is remembered.
+UBUNTU_HOME=${VIBE_HOME:-$(jq -r '.home // empty' "$CONFIG" 2>/dev/null || true)}; UBUNTU_HOME=${UBUNTU_HOME:-$ROOT/home}
 UNITS="$HOME/.config/systemd/user"
 export DBX_CONTAINER_MANAGER=podman
 
@@ -35,13 +38,13 @@ copy_app() {
   else
     tmp=$(mktemp -d); curl -fsSL "${VIBE_TARBALL:-https://github.com/$REPO/archive/refs/heads/main.tar.gz}" | tar -xz -C "$tmp" --strip-components=1; src=$tmp
   fi
-  mkdir -p "$ROOT/home/projects"
+  mkdir -p "$ROOT" "$UBUNTU_HOME/projects"
   if [ "$src" != "$ROOT" ]; then rm -rf "$ROOT/app"; cp -r "$src/app" "$src/uninstall.sh" "$ROOT/"; fi
   chmod +x "$ROOT"/app/*.sh "$ROOT/uninstall.sh"
   [ -z "${tmp:-}" ] || rm -rf "$tmp"
-  local linger; linger=$(jq -r '.linger_before // empty' "$ROOT/config.json" 2>/dev/null || true)
+  local linger; linger=$(jq -r '.linger_before // empty' "$CONFIG" 2>/dev/null || true)
   [ -n "$linger" ] || linger=$(loginctl show-user "$USER" -p Linger --value 2>/dev/null || echo no)
-  jq -n --arg n "$NAME" --argjson p "$PORT" --argjson t "$T3_PORT" --arg l "$linger" '{name:$n,port:$p,t3_port:$t,linger_before:$l}' > "$ROOT/config.json"
+  jq -n --arg n "$NAME" --argjson p "$PORT" --argjson t "$T3_PORT" --arg l "$linger" --arg h "$UBUNTU_HOME" '{name:$n,port:$p,t3_port:$t,home:$h,linger_before:$l}' > "$CONFIG"
 }
 
 install_chrome() {   # only draws the TV screen
@@ -54,7 +57,7 @@ install_chrome() {   # only draws the TV screen
 make_ubuntu() {
   if ! podman container exists "$NAME"; then
     say "Creating the Ubuntu space where the agents live (a few minutes)"
-    distrobox create --yes --no-entry --name "$NAME" --image docker.io/library/ubuntu:24.04 --home "$ROOT/home"
+    distrobox create --yes --no-entry --name "$NAME" --image docker.io/library/ubuntu:24.04 --home "$UBUNTU_HOME"
   fi
   say "Installing T3 Code and tools in Ubuntu"
   ubuntu 'set -e

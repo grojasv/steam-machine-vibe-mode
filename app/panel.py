@@ -12,7 +12,7 @@ cfg = {'name': 'vibe-mode', 'port': 47800, 't3_port': 3773}
 try: cfg.update(json.load(open(f'{ROOT}/config.json')))
 except (OSError, ValueError): pass
 NAME, PORT, T3_PORT = cfg['name'], cfg['port'], cfg['t3_port']
-SERVICE, UBUNTU_HOME = f'{NAME}.service', f'{ROOT}/home'
+SERVICE, UBUNTU_HOME = f'{NAME}.service', cfg.get('home') or f'{ROOT}/home'
 GRACE = 30 * 60            # a scheduled turn-off waits this long for working agents
 lock = threading.RLock()
 s = {'until': None, 'grace': None, 'failed': False}
