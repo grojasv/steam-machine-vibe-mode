@@ -63,6 +63,7 @@ Then open [T3 Code](https://app.t3.codes) on your phone or computer, with the sa
   | Staying on for 75 minutes, and from Desktop to Gaming Mode | After a restart |
   | The timer waiting for an agent to finish | Really going to sleep and waking up |
   | An earlier build, opened from the Steam library | The finished installer adding itself to Steam |
+  | Using it from a phone | The installer's sign-in steps, from start to finish |
 
 - **Steam Deck:** it also runs SteamOS, so it may work. Nobody has tried.
 - **No support promised,** but [issues](https://github.com/grojasv/steam-machine-vibe-mode/issues) are welcome, above all "it worked on mine" and "it didn't".
