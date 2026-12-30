@@ -1,12 +1,15 @@
 #!/usr/bin/python3
 """Vibe Mode controller: serves the TV screen on 127.0.0.1 and starts/stops the agents' service."""
-import glob, json, os, sqlite3, subprocess, threading, time, urllib.request
+import glob, json, os, sqlite3, subprocess, sys, threading, time, urllib.request
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser('~')
 ROOT = os.path.dirname(HERE)              # ~/vibe-mode, with app/, home/ and config.json
+sys.path.insert(0, HERE)
+import gamepad
+from steam_shortcut import APPID
 STATE = f'{ROOT}/state.json'
 cfg = {'name': 'vibe-mode', 'port': 47800, 't3_port': 3773}
 try: cfg.update(json.load(open(f'{ROOT}/config.json')))
@@ -172,7 +175,28 @@ def snapshot():
             'agents': agents['projects'] if phase in ('on', 'sched') else {}, 'unsaved': unsaved,
             'health': health(), 'steamSleeps': steam_sleeps()}
 
+def listening():
+    """Buttons only count while Vibe Mode is the app on the TV, never during a game."""
+    front = gamepad.in_front(APPID)
+    return front if front is not None else not game_running()
+
 class H(BaseHTTPRequestHandler):
+    def pad(self):
+        """A stream with the controller's buttons, for as long as the screen is open."""
+        self.send_response(200); self.send_header('Content-Type', 'text/event-stream')
+        self.send_header('Cache-Control', 'no-store'); self.end_headers()
+        pads = gamepad.Pads(); off = {'a': 0, 'b': 0, 'u': 0, 'd': 0}; sent = off
+        try:
+            while True:
+                for now in pads.changes(1):
+                    if now != sent and any(now.values()) and not any(sent.values()) and not listening(): continue
+                    if now == sent: continue
+                    sent = now; self.wfile.write(f'data: {json.dumps(now)}\n\n'.encode())
+                pads.scan()
+                if any(sent.values()) and not listening(): sent = off; self.wfile.write(f'data: {json.dumps(off)}\n\n'.encode())
+                self.wfile.write(b':\n\n')      # fails once the screen is closed
+        except OSError: pass
+        finally: pads.close()
     def reply(self, code, body, kind='application/json'):
         try:
             self.send_response(code); self.send_header('Content-Type', kind)
@@ -185,6 +209,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local(): return
         if self.path == '/api/state': return self.reply(200, json.dumps(snapshot()).encode())
+        if self.path == '/api/pad': return self.pad()
         if self.path in ('/', '/index.html'): return self.reply(200, open(f'{HERE}/index.html', 'rb').read(), 'text/html; charset=utf-8')
         self.reply(404, b'{}')
     def do_POST(self):

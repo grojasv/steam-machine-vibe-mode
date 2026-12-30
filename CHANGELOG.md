@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+- Fixed: controller buttons did nothing if the controller was already on when the app opened.
+- Buttons only count while Vibe Mode is the app on the TV.
+- `VIBE_HOME` lets the installer use an Ubuntu home you already have.
+
 ## 0.1.1
 - Nox is a real part of the app: asleep next to the button when it is off, up on the roof when it is on.
 

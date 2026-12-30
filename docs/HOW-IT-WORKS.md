@@ -27,6 +27,7 @@ Only after a timer ends. Not if a game or another Steam shortcut is open, not in
 A sleeping machine can't be reached from your phone. Wake it at the machine first.
 
 ## Good to know
+- **The controller** is read directly from Linux (`app/gamepad.py`) and passed to the screen, because Chrome in its sandbox doesn't find Steam's controller. It only opens devices with an A button, never your keyboard, and ignores them unless Vibe Mode is in front.
 - **The window list** comes from T3 Code's own database, because T3 has no command that lists projects. If a T3 update changes it, the screen shows the git folders in `~/vibe-mode/home/projects` instead.
 - **GitHub's sign-in is saved in a file** in Ubuntu's home, readable only by your user. The desktop's password wallet is locked in Gaming Mode.
 - **Open a terminal in Ubuntu:** `distrobox enter vibe-mode`, in Desktop Mode.
@@ -43,7 +44,7 @@ You don't need a Steam Machine for the TV screen:
 ```bash
 python3 docs/fake.py on    # or off, bye, sched, time, empty. Then open http://127.0.0.1:47990
 python3 test/test_shortcut.py
-python3 test/test_panel.py # Linux only
+python3 test/test_panel.py # Linux only, like test_gamepad.py
 docs/pictures.sh           # rebuilds the artwork and README pictures (Mac with Chrome)
 ```
 

@@ -71,7 +71,8 @@ addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key;if(k=='ArrowDown
 addEventListener('keyup',e=>{if(e.key=='Enter'||e.key==' ')release()});
 addEventListener('mousemove',()=>document.body.classList.add('mouse'));
 addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){focus=+b.dataset.i;draw();press()}});addEventListener('pointerup',release);
-let was={};function pad(){const p={};for(const g of navigator.getGamepads())if(g){const B=i=>g.buttons[i]&&g.buttons[i].pressed;p.a|=B(0);p.b|=B(1);p.u|=B(12)||g.axes[1]<-.6;p.d|=B(13)||g.axes[1]>.6}
- if(p.d&&!was.d)move(1);if(p.u&&!was.u)move(-1);if(p.a&&!was.a)press();if(!p.a&&was.a)release();if(p.b&&!was.b)back();was=p;requestAnimationFrame(pad)}
-pad();tick();
+// The controller is read by panel.py, see gamepad.py. If the stream breaks, let go of every button.
+let was={};function pad(p){if(!document.hasFocus())p={};if(p.d&&!was.d)move(1);if(p.u&&!was.u)move(-1);if(p.a&&!was.a)press();if(!p.a&&was.a)release();if(p.b&&!was.b)back();was=p}
+const pads=new EventSource('/api/pad');pads.onmessage=e=>pad(JSON.parse(e.data));pads.onerror=()=>pad({});
+tick();
 </script></body></html>
