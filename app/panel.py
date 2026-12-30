@@ -173,9 +173,11 @@ def steam_sleeps():
 def snapshot():
     a = service()
     phase = 'off'
+    # T3's "No project" (chats without one) only gets a window while somebody is there
+    shown = [n for n, d in list(projects.items()) if not d.rstrip('/').endswith('/.t3/scratch') or n in agents['projects']]
     if a in ('active', 'activating'): phase = 'starting' if not t3_ready() else ('sched' if s['grace'] else 'on')
     elif s['failed'] or a == 'failed': phase = 'failed'
-    return {'phase': phase, 'until': s['until'], 'grace': s['grace'], 'projects': list(projects),
+    return {'phase': phase, 'until': s['until'], 'grace': s['grace'], 'projects': shown,
             'agents': agents['projects'] if phase in ('on', 'sched') else {}, 'unsaved': unsaved,
             'health': health(), 'steamSleeps': steam_sleeps()}
 
