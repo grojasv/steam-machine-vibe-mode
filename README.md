@@ -53,21 +53,9 @@ Then open [T3 Code](https://app.t3.codes) on your phone or computer, with the sa
 
 ## Before you install
 
-- **It keeps things tidy. It is not a security wall.** The container can read and change the files of your SteamOS user, and so can an agent running in it. Only give agents work and permissions you're comfortable with.
-- **It's a first version, made for one living room.** This is what has been tried, on one Steam Machine with SteamOS 3.9:
-
-  | Tried on the real machine | Not tried yet |
-  |---|---|
-  | Installing, updating and removing, next to an existing setup | Installing on a brand new machine, from start to finish |
-  | Adding itself to Steam, and opening from the library | The installer's sign-in steps, from start to finish |
-  | Turning on and off from the sofa, with a real controller | Other controllers |
-  | Playing a game while it is on, in Gaming Mode and in Desktop Mode | A heavy game with many agents working at once |
-  | Going to sleep on time, waking up with the controller, and a restart | |
-  | Staying on for 75 minutes, and waiting for an agent to finish | |
-  | Using it from a phone | |
-
-- **Steam Deck:** it also runs SteamOS, so it may work. Nobody has tried.
-- **No support promised,** but [issues](https://github.com/grojasv/steam-machine-vibe-mode/issues) are welcome, above all "it worked on mine" and "it didn't".
+- **Agents can change your files.** The container keeps things tidy, but it is not a security wall: an agent can read and change everything your SteamOS user can. Only give agents work and permissions you're comfortable with.
+- **Tried on one Steam Machine, with SteamOS 3.9.** Everyday use works there: the controller, the phone, games, sleep and restarts. Not tried yet: installing from start to finish on a brand new machine, or a Steam Deck.
+- **Did it work on yours?** [Tell us](https://github.com/grojasv/steam-machine-vibe-mode/issues), also if it didn't. It's a hobby project, so no support promised.
 
 ## More
 
